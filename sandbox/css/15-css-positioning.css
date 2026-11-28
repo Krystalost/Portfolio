@@ -1,0 +1,139 @@
+/*
+ * 15-css-positioning — Reference Notes
+ *
+ * position değerleri:
+ * - static (varsayılan): Normal akışta durur; top, right, bottom, left ve z-index çalışmaz.
+ * - relative: Normal akıştaki yerini korur; kendi konumuna göre kaydırılabilir ve
+ *   içindeki absolute child elemanlar için referans (parent) oluşturur.
+ * - absolute: Normal akıştan çıkar (yer kaplamaz); static olmayan en yakın parent elemana
+ *   göre konumlanır. Uygun parent yoksa initial containing block (sayfa/html) referans alınır.
+ *   Tüm child elemanlar absolute ise parent yüksekliği 0px'e çöker.
+ * - fixed: Normal akıştan çıkar ve tarayıcı viewport'una sabitlenir; scroll edilse de
+ *   yerinde kalır (ör. main-header, back-to-top). Üstte sabit header varsa body padding-top
+ *   ile telafi edilir.
+ * - sticky: Belirtilen eşiğe (ör. top: 100px) ulaşana kadar relative gibi normal akışta akar,
+ *   eşiği geçince parent container sınırları bitene kadar fixed gibi ekrana yapışır.
+ *
+ * Ek kurallar:
+ * - z-index: Yalnızca position değeri static olmayan elemanlarda katman sırasını belirler
+ *   (yüksek değer üstte görünür).
+ * - scroll-behavior: smooth (html): Anchor link geçişlerini yumuşak kaydırmaya çevirir.
+ * - scroll-margin-top (hedef section): Fixed header altında kalmamak için anchor hedefinde
+ *   üst boşluk bırakır.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding-top: 100px;
+}
+
+.main-header {
+  position: fixed;
+  background-color: black;
+  color: white;
+  width: 100%;
+  height: 100px;
+  z-index: 9;
+  top: 0;
+  left: 0;
+}
+
+.main-nav__items {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav__items li {
+  display: inline-block;
+}
+
+.main-nav__item {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border: 2px solid red;
+  display: inline-block;
+}
+
+#section-1,
+#section-2,
+#section-3 {
+  min-height: 700px;
+  scroll-margin-top: 100px;
+}
+
+.card {
+  position: relative;
+  background-color: orange;
+  padding: 5px 10px;
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: red;
+  padding: 10px;
+}
+
+.back-to-top {
+  font-size: 50px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  color: black;
+  z-index: 8;
+}
+
+.stack-container {
+  position: relative;
+  background-color: chartreuse;
+  height: 400px;
+}
+
+.box-1,
+.box-2,
+.box-3 {
+  position: absolute;
+  width: 200px;
+  height: 100px;
+}
+
+.box-1 {
+  top: 100px;
+  background-color: red;
+  z-index: 2;
+  left: 50px;
+}
+
+.box-2 {
+  top: 150px;
+  background-color: green;
+  z-index: 3;
+  left: 100px;
+}
+
+.box-3 {
+  top: 200px;
+  background-color: blue;
+  z-index: 1;
+  left: 150px;
+}
+
+.sticky-bar {
+  position: sticky;
+  top: 100px;
+  z-index: 7;
+  width: 100%;
+  height: 100px;
+  background-color: aqua;
+}
