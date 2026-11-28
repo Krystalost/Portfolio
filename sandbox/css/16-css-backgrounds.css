@@ -1,0 +1,105 @@
+/*
+ * 16-css-backgrounds — Reference Notes
+ *
+ * - background vs background-image: Tek başına background shorthand'i belirtilmeyen
+ *   tüm alt özellikleri (color, size, position, repeat) sıfırlar. Katmanlı yapılarda
+ *   tekil background-* özellikleri kullanılır.
+ * - url() yolu: HTML'e göre değil, CSS dosyasının bulunduğu klasöre göre hesaplanır.
+ * - Çoklu background-image katmanları: Virgülle ayrılır; ilk yazılan katman en üstte
+ *   (ör. linear-gradient overlay), sonraki katman altta (ör. url()) görünür.
+ * - background-size:
+ *   - cover: Box alanını boşluk bırakmadan tamamen doldurur, gerekirse kenarları kırpar.
+ *   - contain: Görselin tamamını kırpmadan sığdırır, oran uymazsa boşluklarda background-color görünür.
+ * - opacity vs rgba():
+ *   - opacity: Elemanı ve tüm child metinlerini birlikte şeffaflaştırır.
+ *   - rgba(): Şeffaflığı yalnızca uygulandığı renge (ör. background-color) verir; child metinler net kalır.
+ * - Gradients: linear-gradient() ve radial-gradient() birer görsel sayılır, background-image ile tanımlanır.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.hero {
+  color: rgb(255, 255, 255);
+  font-weight: 700;
+  min-height: 500px;
+  padding: 50px;
+  background-image:
+    linear-gradient(to bottom right, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2)),
+    url("flower.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 15px;
+  background-color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+.btn:hover {
+  background-color: rgb(0, 0, 255);
+}
+
+.bg-box {
+  width: 500px;
+  height: 220px;
+  border: 3px solid rgb(255, 0, 0);
+  background-image: url("flower.jpg");
+  background-color: rgb(255, 192, 203);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.bg-cover {
+  background-size: cover;
+}
+
+.bg-contain {
+  background-size: contain;
+}
+
+.card {
+  padding: 20px;
+  margin: 30px;
+  border: 2px solid rgb(0, 0, 0);
+}
+
+.card-opacity {
+  background-color: rgb(255, 85, 0);
+  opacity: 0.5;
+}
+
+.card-rgba {
+  background-color: rgba(255, 85, 0, 0.5);
+}
+
+.gradient-box {
+  height: 300px;
+}
+
+.gradient-linear {
+  background-image: linear-gradient(
+    to right bottom,
+    rgb(255, 0, 0),
+    rgb(0, 255, 0),
+    rgb(0, 0, 255)
+  );
+}
+
+.gradient-radial {
+  background-image: radial-gradient(
+    circle,
+    rgb(255, 0, 0),
+    rgb(0, 255, 0),
+    rgb(0, 0, 255)
+  );
+}
